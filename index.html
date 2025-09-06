@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Dados Pessoais</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Verdana
+        }
+        
+        body {
+            background-color: #c0c0c0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #800080;
+            margin-bottom: 10px;
+        }
+        
+        .description {
+            color: #010b0c;
+            margin-bottom: 20px;
+        }
+        
+        .form-section {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        h2 {
+            color: #9f0cccd0;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 5px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        fieldset { 
+            width: 60%;
+            margin: 0 auto;
+            border-radius: 15px;
+            background-color: #eee;
+            box-shadow: 2px 2px 2px #c0c0c0;
+
+        }
+
+        input, select, textarea {
+            border-radius: 4px;
+            padding: 5px;
+            margin: 5px; 
+
+        }
+        
+    label {
+        font-weight: bold;
+    }
+        input:focus, select:focus, textarea:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        
+        .radio-group, .checkbox-group {
+            margin-top: 8px;
+        }
+        
+        .radio-option, .checkbox-option {
+            margin-bottom: 8px;
+        }
+        
+        .required {
+            color: #e74c3c;
+        }
+        
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto 10px;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #2980b9;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Enquete de Dados Pessoais</h1>
+            <p class="description">Suas informações são importantes para melhorarmos nossos serviços.</p>
+        </header>
+        
+        <form id="enqueteForm">
+            <!-- Seção de Informações Pessoais -->
+            <div class="form-section">
+                <h2>Informações Pessoais</h2>
+                
+                <div class="form-group">
+                    <label for="nome">Nome Completo <span class="required">*</span></label>
+                    <input type="text" id="nome" name="nome" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">E-mail <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="telefone">Telefone</label>
+                    <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000">
+                </div>
+                
+                <div class="form-group">
+                    <label for="dataNascimento">Data de Nascimento <span class="required">*</span></label>
+                    <input type="date" id="dataNascimento" name="dataNascimento" required>
+                </div>
+                
+               <div class="form-container">
+            <form id="personalForm">
+                <div class="form-section">
+                    <h2>Sexo</h2>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="masculino" name="sexo" value="masculino">
+                            <label for="masculino">Masculino</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="feminino" name="sexo" value="feminino">
+                            <label for="feminino">Feminino</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="outro" name="sexo" value="outro">
+                            <label for="outro">Outro</label>
+                        </div>
+                        
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h2>Bens Pessoais</h2>
+                    <div class="checkbox-group">
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="casa" name="bens" value="casa">
+                            <label for="casa">Casa</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="carro" name="bens" value="carro">
+                            <label for="carro">Carro</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="moto" name="bens" value="moto">
+                            <label for="moto">Moto</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h2>Experiências Pessoais</h2>
+                    <div class="form-group">
+                        <label for="experiencias">Conte-nos sobre suas experiências:</label>
+                        <textarea id="experiencias" name="experiencias" placeholder="Compartilhe suas experiências pessoais aqui..."></textarea>
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button type="submit" class="btn btn-submit">Enviar</button>
+                    <button type="reset" class="btn btn-reset">Limpar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>Formulário de Dados Pessoais - Exemplo de formulário HTML</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('personalForm');
+            
+            form.addEventListener('submit', function(event) {
+                event.preventDefault();
+                
+                // Coletar dados do formulário
+                const sexo = document.querySelector('input[name="sexo"]:checked');
+                const bens = document.querySelectorAll('input[name="bens"]:checked');
+                const experiencias = document.getElementById('experiencias').value;
+                
+                // Validar e exibir dados (em um caso real, você enviaria para um servidor)
+                let mensagem = "Dados do formulário:\n\n";
+                
+                if (sexo) {
+                    mensagem += `Sexo: ${sexo.value}\n`;
+                } else {
+                    mensagem += "Sexo: Não selecionado\n";
+                }
+                
+                if (bens.length > 0) {
+                    mensagem += "Bens: ";
+                    const bensSelecionados = Array.from(bens).map(bem => bem.value);
+                    mensagem += bensSelecionados.join(', ') + "\n";
+                } else {
+                    mensagem += "Bens: Nenhum selecionado\n";
+                }
+                
+                mensagem += `Experiências: ${experiencias || 'Não informado'}\n`;
+                
+                alert(mensagem);
+            });
+        });
+    </script>
+</body>
+</html>
+
